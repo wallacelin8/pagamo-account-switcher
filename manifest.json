@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PaGamO 帳號快速切換神器", 
+  "version": "1.0.0",
+  "description": "一鍵無縫切換PaGamO帳號，告別繁瑣的登入登出！",
+  "author": "wallacelin8",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+  "cookies",
+  "storage"
+  ],
+  "host_permissions": [
+  "*://*.pagamo.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.pagamo.org/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
